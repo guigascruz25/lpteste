@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rhema Patos de Minas - Centro de Treinamento Bíblico</title>
+    <style>
+        :root {
+    /* Color System - Dark Red & White Theme */
+    --primary: #8B0000; /* Dark Red */
+    --primary-light: #b91c1c; /* Lighter Red for hover */
+    --secondary: #fbbf24; /* Amber/Gold for accents */
+    --dark: #111827;
+    --gray: #4b5563;
+    --light: #f9fafb;
+    --white: #ffffff;
+    
+    /* Spacing & Layout */
+    --container-width: 1140px;
+    --header-height: 80px;
+    --border-radius: 12px;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+    --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+    
+    /* Typography */
+    --font-main: 'Outfit', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-main);
+    color: var(--dark);
+    background-color: var(--white);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Typography Utilities */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+}
+
+p {
+    margin-bottom: 1.5rem;
+    color: var(--gray);
+}
+
+.text-primary { color: var(--primary); }
+.text-center { text-align: center; }
+.uppercase { text-transform: uppercase; }
+
+/* Container */
+.container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 16px 32px;
+    border-radius: 50px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    font-size: 1rem;
+    border: none;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: var(--white);
+    box-shadow: 0 4px 14px 0 rgba(139, 0, 0, 0.39);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-light);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(139, 0, 0, 0.23);
+}
+
+.btn-outline {
+    border: 2px solid var(--primary);
+    color: var(--primary);
+    background: transparent;
+}
+
+.btn-outline:hover {
+    background-color: var(--primary);
+    color: var(--white);
+}
+
+/* Navbar */
+#navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: var(--header-height);
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: center;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--primary);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--dark);
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.nav-link:hover {
+    color: var(--primary);
+}
+
+/* Hero Section */
+#hero-section {
+    padding-top: calc(var(--header-height) + 60px);
+    padding-bottom: 80px;
+    background: linear-gradient(135deg, #fff5f5 0%, #ffffff 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+    color: var(--dark);
+}
+
+.hero-content h1 span {
+    color: var(--primary);
+}
+
+.hero-subtitle {
+    font-size: 1.25rem;
+    margin-bottom: 40px;
+    max-width: 90%;
+}
+
+.location-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #fee2e2;
+    color: var(--primary);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 24px;
+}
+
+.hero-image-wrapper {
+    position: relative;
+}
+
+.hero-image {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    z-index: 2;
+}
+
+/* Stats Section */
+#stats-section {
+    background-color: var(--primary);
+    padding: 60px 0;
+    color: var(--white);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    text-align: center;
+}
+
+.stat-item h3 {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+    color: var(--secondary);
+}
+
+.stat-item p {
+    color: rgba(255,255,255,0.9);
+    font-weight: 500;
+    margin: 0;
+}
+
+/* Features / About Section */
+#features-section {
+    padding: 100px 0;
+}
+
+.about-header {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 60px;
+}
+
+.badges-grid {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+.badge-card {
+    background: var(--white);
+    padding: 16px 24px;
+    border-radius: 12px;
+    border: 1px solid #eee;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+/* Curriculum Section (How it works) */
+#how-it-works-section {
+    padding: 100px 0;
+    background-color: #fff5f5;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+.section-subtitle {
+    text-align: center;
+    margin-bottom: 60px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.curriculum-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 32px;
+}
+
+.subject-card {
+    background: var(--white);
+    padding: 32px;
+    border-radius: 16px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.3s ease;
+    border-top: 4px solid var(--primary);
+}
+
+.subject-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+}
+
+.subject-icon {
+    width: 50px;
+    height: 50px;
+    background: #fee2e2;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary);
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+
+/* Testimonials */
+#testimonials-section {
+    padding: 100px 0;
+    background-color: var(--white);
+}
+
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 32px;
+}
+
+.testimonial-card {
+    background: var(--white);
+    border: 1px solid #f3f4f6;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.stars {
+    color: var(--secondary);
+    margin-bottom: 16px;
+    letter-spacing: 2px;
+}
+
+.quote-text {
+    font-size: 1rem;
+    color: var(--gray);
+    flex-grow: 1;
+    margin-bottom: 24px;
+    font-style: italic;
+}
+
+.author {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: auto;
+}
+
+.author-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: #e5e7eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: var(--gray);
+}
+
+.author-info h4 {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--dark);
+}
+
+.author-info span {
+    font-size: 0.875rem;
+    color: var(--primary);
+    font-weight: 500;
+}
+
+/* CTA Section */
+#cta-section {
+    padding: 100px 0;
+    background: linear-gradient(rgba(139, 0, 0, 0.95), rgba(139, 0, 0, 0.95)), url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+    background-size: cover;
+    background-position: center;
+    text-align: center;
+    color: var(--white);
+}
+
+#cta-section h2 {
+    font-size: 3rem;
+    margin-bottom: 24px;
+}
+
+#cta-section p {
+    color: rgba(255,255,255,0.9);
+    font-size: 1.25rem;
+    margin-bottom: 40px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.btn-white {
+    background-color: var(--white);
+    color: var(--primary);
+}
+
+.btn-white:hover {
+    background-color: var(--secondary);
+    color: var(--dark);
+}
+
+/* Footer */
+#footer-section {
+    background-color: #1a1a1a;
+    color: #d1d5db;
+    padding: 60px 0 30px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 60px;
+}
+
+.footer-col h5 {
+    color: var(--white);
+    margin-bottom: 24px;
+    font-size: 1.1rem;
+}
+
+.footer-links {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 12px;
+}
+
+.footer-links a {
+    color: #9ca3af;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.footer-links a:hover {
+    color: var(--white);
+}
+
+.copyright {
+    border-top: 1px solid #374151;
+    padding-top: 30px;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+/* Mobile Responsive */
+@media (max-width: 1024px) {
+    .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    
+    .hero-content h1 {
+        font-size: 3rem;
+    }
+    
+    .hero-subtitle {
+        margin-left: auto;
+        margin-right: auto;
+    }
+    
+    .hero-image {
+        height: 400px;
+    }
+
+    .stats-grid {
+        gap: 24px;
+    }
+}
+
+@media (max-width: 768px) {
+    #navbar {
+        padding: 0 16px;
+    }
+
+    .nav-links {
+        display: none; /* Simplified for this demo - usually requires JS toggle */
+    }
+    
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+    
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    .curriculum-grid, .testimonials-grid {
+        grid-template-columns: 1fr;
+    }
+}
+    </style>
+</head>
+<body>
+    
+              
+              
+
+    <!-- Navbar -->
+    <header id="navbar" class="">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <i class="fas fa-book-bible"></i> RHEMA
+            </a>
+            <nav class="nav-links" id="section-1-1764696058799">
+                <a href="#hero-section" class="nav-link">Início</a>
+                <a href="#features-section" class="nav-link">Sobre</a>
+                <a href="#how-it-works-section" class="nav-link">Matérias</a>
+                <a href="#testimonials-section" class="nav-link">Depoimentos</a>
+                <a href="#cta-section" class="btn btn-primary">Inscreva-se Agora</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero-section" class="">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <div class="location-badge">
+                        <i class="fas fa-map-marker-alt"></i> Patos de Minas - MG
+                    </div>
+                    <h1 class="">Estude no <span class="">Rhema!</span> O Maior Centro de Treinamento Bíblico do Mundo</h1>
+                    <p class="hero-subtitle">
+                        Conheça mais sobre nossa escola e venha ser Rhema! Uma escola interdenominacional que visa capacitar homens e mulheres para uma propagação eficiente do Evangelho.
+                    </p>
+                    <div class="cta-group">
+                        <a href="#cta-section" class="btn btn-primary">Quero me Inscrever</a>
+                        <a href="#features-section" class="btn btn-outline">Saiba Mais</a>
+                    </div>
+                </div>
+                <div class="hero-image-wrapper">
+                    <img src="https://suolsvormupchwswltgx.supabase.co/storage/v1/object/public/landing-page-images/landing-pages/03166b0b-fe18-4836-856c-f8f2d86544ab.webp" alt="Alunos do Rhema Graduando" class="hero-image visual-edit-selected" style="color: rgb(17, 24, 39); font-size: 16px; padding: 0px; margin: 0px; border-radius: 20px;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section id="stats-section" class="">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>+100</h3>
+                    <p>Unidades no Brasil</p>
+                </div>
+                <div class="stat-item">
+                    <h3>+130k</h3>
+                    <p>Graduados no Mundo</p>
+                </div>
+                <div class="stat-item">
+                    <h3>+900</h3>
+                    <p>Professores Qualificados</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features/About Section -->
+    <section id="features-section">
+        <div class="container">
+            <div class="about-header">
+                <h2 class="section-title">O Que é o <span class="text-primary">RHEMA?</span></h2>
+                <p class="section-subtitle">Mais do que uma escola, um lugar de transformação.</p>
+            </div>
+            
+            <div class="badges-grid">
+                <div class="badge-card">
+                    <i class="fas fa-calendar-check"></i> Desde 1974
+                </div>
+                <div class="badge-card">
+                    <i class="fas fa-globe-americas"></i> +30 Anos no Brasil
+                </div>
+                <div class="badge-card">
+                    <i class="fas fa-church"></i> Interdenominacional
+                </div>
+            </div>
+
+            <div class="hero-grid" style="gap: 80px;">
+                <div>
+                    <img src="https://images.unsplash.com/photo-1544717297-fa95b6ee9643?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Estudo Bíblico" style="width: 100%; border-radius: 20px; box-shadow: var(--shadow-md); object-fit: cover; height: 400px;">
+                </div>
+                <div>
+                    <h3 style="font-size: 2rem; margin-bottom: 24px; color: var(--primary);">Fé Forte e Resultados Práticos</h3>
+                    <p>O Centro de Treinamento Bíblico RHEMA visa capacitar homens e mulheres para uma propagação eficiente do Evangelho pregado por Jesus Cristo.</p>
+                    <p>O Rhema é uma escola bíblica de caráter interdenominacional que já formou mais de 100 mil alunos ao redor do mundo, mantendo um histórico positivo dos efeitos transformadores gerados pela revelação da Palavra de Deus.</p>
+                    <p>Através do currículo equilibrado e bastante acessível à compreensão de pessoas — dos mais diversos níveis culturais — os ensinamentos do Rhema têm causado efeitos maravilhosos no povo de Deus.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Curriculum Section -->
+    <section id="how-it-works-section" class="">
+        <div class="container">
+            <h2 class="section-title">O Que Vou <span class="text-primary">Aprender?</span></h2>
+            <p class="section-subtitle">Uma grade curricular rica e equilibrada, desenhada para fundamentar sua fé.</p>
+
+            <div class="curriculum-grid">
+                <div class="subject-card">
+                    <div class="subject-icon"><i class="fas fa-heart"></i></div>
+                    <h4>Fundamentos da Fé</h4>
+                    <p>Aprenda os princípios básicos que sustentam uma vida cristã vitoriosa e inabalável.</p>
+                </div>
+                <div class="subject-card">
+                    <div class="subject-icon"><i class="fas fa-hands-praying"></i></div>
+                    <h4>Justiça de Deus</h4>
+                    <p>Descubra quem você é em Cristo e a posição de autoridade que lhe foi confiada.</p>
+                </div>
+                <div class="subject-card">
+                    <div class="subject-icon"><i class="fas fa-dove"></i></div>
+                    <h4 class="">O Espírito Santo</h4>
+                    <p class="">Entenda a pessoa, a obra e os dons do Espírito Santo na vida do crente hoje.</p>
+                </div>
+                <div class="subject-card">
+                    <div class="subject-icon"><i class="fas fa-notes-medical"></i></div>
+                    <h4>Cura Divina</h4>
+                    <p>Compreenda a vontade de Deus sobre a saúde e como ministrar cura ao próximo.</p>
+                </div>
+                <div class="subject-card">
+                    <div class="subject-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h4>Autoridade do Crente</h4>
+                    <p>Saiba como exercer a autoridade espiritual sobre as circunstâncias da vida.</p>
+                </div>
+                <div class="subject-card">
+                    <div class="subject-icon"><i class="fas fa-users"></i></div>
+                    <h4>Vida de Louvor</h4>
+                    <p>Aprofunde-se na adoração como estilo de vida e sua importância no culto.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials-section">
+        <div class="container">
+            <h2 class="section-title text-center">O Que Nossos <span class="text-primary">Alunos Dizem</span></h2>
+            <p class="section-subtitle">Histórias reais de vidas transformadas pela Palavra.</p>
+            
+            <div class="testimonials-grid">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="quote-text">"Fazer o Rhema molda cada área da nossa vida. O Rhema me revelou quem eu realmente sou em Deus e hoje não existe situação capaz de me fazer desistir. Depois do Rhema, minha vida nunca mais foi a mesma."</p>
+                    <div class="author">
+                        <div class="author-avatar">CC</div>
+                        <div class="author-info">
+                            <h4>Claudiely Cristina</h4>
+                            <span>Campo Grande - MS</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="quote-text">"O Senhor tem transformado a minha vida através do Rhema. Aprendi sobre orações que prevalecem e sobre a autoridade que Ele concedeu à Igreja. Sou profundamente grata — e creio que isso é só o começo!"</p>
+                    <div class="author">
+                        <div class="author-avatar">CS</div>
+                        <div class="author-info">
+                            <h4>Carine Santos</h4>
+                            <span>Juazeiro - BA</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="quote-text">"A matéria sobre oração foi a mais impactante. Eu enfrentava problemas familiares e, ao aplicar os ensinamentos, comecei a ver os milagres acontecerem diante de mim. Serei eternamente grata."</p>
+                    <div class="author">
+                        <div class="author-avatar">FL</div>
+                        <div class="author-info">
+                            <h4>Fabiana Lira</h4>
+                            <span>Teresina - PI</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 4 -->
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="quote-text">"Sem dúvidas, não sou mais a mesma! O medo já não me paralisa. Aprendi sobre a autoridade e o poder delegado que o Senhor colocou em minhas mãos. Hoje sei que sou embaixadora do Reino."</p>
+                    <div class="author">
+                        <div class="author-avatar">LC</div>
+                        <div class="author-info">
+                            <h4>Lorrayne Cheverria</h4>
+                            <span>Campo Grande - MS</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 5 -->
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="quote-text">"Tive a oportunidade de conviver com pessoas maravilhosas e aprender com professores altamente capacitados. O coração se enche de saudade da direção, professores e irmãos."</p>
+                    <div class="author">
+                        <div class="author-avatar">PA</div>
+                        <div class="author-info">
+                            <h4>Paulo Agostinho</h4>
+                            <span>Recife - PE</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="cta-section" class="">
+        <div class="container">
+            <h2>Pronto para viver o extraordinário?</h2>
+            <p>Não perca a oportunidade de aprofundar seu conhecimento bíblico e transformar seu ministério. As matrículas estão abertas!</p>
+            <a href="#" class="btn btn-white">Inscreva-se Agora</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="footer-section">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="#" class="logo" style="margin-bottom: 20px; display: inline-block; color: #fff;">
+                        <i class="fas fa-book-bible"></i> RHEMA
+                    </a>
+                    <p style="color: #9ca3af;">Patos de Minas - MG<br>
+                    Centro de Treinamento Bíblico.<br>
+                    Formando graduados para propagar o Evangelho com excelência.</p>
+                </div>
+                <div class="footer-col">
+                    <h5>Links Rápidos</h5>
+                    <ul class="footer-links">
+                        <li><a href="#hero-section">Início</a></li>
+                        <li><a href="#features-section">Sobre o Rhema</a></li>
+                        <li><a href="#how-it-works-section">Grade Curricular</a></li>
+                        <li><a href="#testimonials-section">Depoimentos</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5>Contato</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Fale Conosco</a></li>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">Facebook</a></li>
+                        <li><a href="#">WhatsApp</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                © 2023 Centro de Treinamento Bíblico Rhema - Patos de Minas. Todos os direitos reservados.
+            </div>
+        </div>
+    </footer>
+
+
+
+            
+          
+        
+            
+          
+        
+</body>
+</html>
